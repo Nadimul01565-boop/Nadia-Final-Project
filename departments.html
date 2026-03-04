@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nadia IT Center | About Us</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;500;700&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* --- General Setup & Dark Theme --- */
+        :root {
+            --primary: #00d2ff;
+            --accent: #ff0055;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-light: #f8fafc;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            font-family: 'Hind Siliguri', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .reveal {
+            position: relative;
+            transform: translateY(80px);
+            opacity: 0;
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* --- Header & Navbar --- */
+        header {
+            background: blue;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .logo-title {
+            font-size: 2.5rem;
+            color: white;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            background: darkblue;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a,
+        .dropbtn {
+            color: red;
+            padding: 10px 15px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-container input {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+            background: white;
+            color: blue;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: var(--card-bg);
+            min-width: 180px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .dropdown-content a {
+            color: white;
+            display: block;
+            border-bottom: 1px solid #334155;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* --- Main Layout --- */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 40px 5%;
+            gap: 30px;
+        }
+
+        .main-content {
+            flex: 3;
+            min-width: 320px;
+        }
+
+        .sidebar {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        /* --- Section Styling --- */
+        .section-box {
+            background: var(--card-bg);
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            border-left: 6px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .section-box h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .section-box p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #cbd5e1;
+        }
+
+        /* --- Sidebar & Cards --- */
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+            transition: var(--transition);
+            border-top: 4px solid var(--primary);
+        }
+
+        .card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+        }
+
+        /* --- Scroll to Top --- */
+        #scrollTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+            z-index: 2000;
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        footer {
+            background: darkblue;
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid #334155;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .container {
+                flex-direction: column;
+            }
+        }
+
+        .about-banner .reveal .active {
+            text-align: center;
+        }
+
+
+
+        /* --- Compact Department Card --- */
+        .dept-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #2d3748;
+            transition: var(--transition);
+        }
+
+        .dept-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .dept-img {
+            width: 100%;
+            height: 130px;
+            /* উচ্চতা কমিয়ে দেওয়া হয়েছে */
+            object-fit: cover;
+        }
+
+        .dept-info {
+            padding: 12px;
+            text-align: center;
+        }
+
+        .dept-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .dept-btn:hover {
+            background: var(--primary) !important;
+            color: #000 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button id="scrollTop" onclick="goToTop()">↑</button>
+
+    <header>
+        <div class="logo-title">Nadia IT Center</div>
+    </header>
+
+    <nav>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="#gallery.html">Gallery</a>
+            <a href="departments.html">Departments</a>
+            <div class="dropdown">
+                <button class="dropbtn">More ▾</button>
+                <div class="dropdown-content">
+                    <a href="our-goals.html">Our Goals</a>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="faq.html">FAQ</a>
+                </div>
+            </div>
+        </div>
+        <div class="search-container">
+            <input type="text" placeholder="Search...">
+        </div>
+    </nav>
+
+    <section class="about-banner">
+        <div class="reveal active">
+            <h1 style="text-align: center;">আমাদের বিভাগসমূহ</h1>
+            <p style="text-align: center;">দক্ষতা অর্জনে আপনার পছন্দের কোর্সটি বেছে নিন</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <main class="main-content">
+            <div class="dept-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px;">
+                
+                <div class="dept-card reveal ">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=400&q=80" alt="Web" class="dept-img">
+                    <div class="dept-info">
+                        <h3 style="font-size: 1.2rem;">Web Dev</h3>
+                        <p style="font-size: 0.85rem; line-height: 1.3;">আধুনিক ওয়েবসাইট তৈরি শিখুন হাতে-কলমে।</p>
+                        <button class="dept-btn" style="padding: 5px; font-size: 0.8rem;">বিস্তারিত</button>
+                    </div>
+                </div>
+
+                <div class="dept-card reveal ">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=400&q=80" alt="Graphics" class="dept-img">
+                    <div class="dept-info">
+                        <h3 style="font-size: 1.2rem;">Graphics</h3>
+                        <p style="font-size: 0.85rem; line-height: 1.3;">প্রফেশনাল ডিজাইন ক্যারিয়ার শুরু করুন আজই।</p>
+                        <button class="dept-btn" style="padding: 5px; font-size: 0.8rem;">বিস্তারিত</button>
+                    </div>
+                </div>
+
+                <div class="dept-card reveal ">
+                    <img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=400&q=80" alt="Marketing" class="dept-img">
+                    <div class="dept-info">
+                        <h3 style="font-size: 1.2rem;">Marketing</h3>
+                        <p style="font-size: 0.85rem; line-height: 1.3;">অনলাইন বিজনেস গ্রোথ ও এসইও স্ট্র্যাটেজি।</p>
+                        <button class="dept-btn" style="padding: 5px; font-size: 0.8rem;">বিস্তারিত</button>
+                    </div>
+                </div>
+
+                <div class="dept-card reveal ">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=400&q=80" alt="Cyber" class="dept-img">
+                    <div class="dept-info">
+                        <h3 style="font-size: 1.2rem;">Cyber Security</h3>
+                        <p style="font-size: 0.85rem; line-height: 1.3;">এথিক্যাল হ্যাকিং ও নেটওয়ার্ক নিরাপত্তা।</p>
+                        <button class="dept-btn" style="padding: 5px; font-size: 0.8rem;">বিস্তারিত</button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="card reveal">
+                <img src="Nadia.jpeg" alt="Founder">
+                <h3>Nadia Akter</h3>
+                <p>Founder, Nadia IT Center</p>
+            </div>
+
+            <div class="card reveal">
+                <h3 style="color: #4ade80;">National Anthem</h3>
+                <audio controls style="width: 100%; margin-top: 10px;">
+                    <source src="national-anthem.m4a" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="card reveal">
+                <h3>আমাদের অবস্থান</h3>
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.9024424301385!2d90.3910835149813!3d23.750864284589255!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8b087034b23%3A0x7699ca0f90a90890!2sDhaka!5e0!3m2!1sen!2sbd!4v1625000000000!5m2!1sen!2sbd"
+                        allowfullscreen></iframe>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>© ২০২৬ Nadia IT Center | All Rights Reserved</p>
+        <p>Created with Love for Technology</p>
+    </footer>
+
+    <script>
+        /* --- Scroll Reveal Logic --- */
+        window.addEventListener('scroll', () => {
+            let reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(reveal => {
+                let windowHeight = window.innerHeight;
+                let revealTop = reveal.getBoundingClientRect().top;
+                if (revealTop < windowHeight - 100) {
+                    reveal.classList.add('active');
+                }
+            });
+
+            // Scroll Top Button Visibility
+            let btn = document.getElementById("scrollTop");
+            if (document.documentElement.scrollTop > 300) {
+                btn.style.display = "flex";
+            } else {
+                btn.style.display = "none";
+            }
+        });
+
+        function goToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>

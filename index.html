@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nadia IT Center | Premium Tech Hub</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;500;700&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* --- General Setup & Dark Theme --- */
+        :root {
+            --primary: #00d2ff;
+            --accent: #ff0055;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-light: #f8fafc;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            font-family: 'Hind Siliguri', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- Scroll Reveal Animation --- */
+        .reveal {
+            position: relative;
+            transform: translateY(80px);
+            opacity: 0;
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* --- Header & Navbar --- */
+        header {
+            background: blue;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .logo-title {
+            font-size: 2.5rem;
+            color: white;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            background: darkblue;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a,
+        .dropbtn {
+            color: red;
+            padding: 10px 15px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-container input {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+            background: white;
+            color: blue;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: var(--card-bg);
+            min-width: 180px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .dropdown-content a {
+            color: white;
+            display: block;
+            border-bottom: 1px solid #334155;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* --- Hero Slider --- */
+        .slider-container {
+            position: relative;
+            height: 500px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            z-index: -1;
+            filter: brightness(0.4);
+        }
+
+        .slide-text h2 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            animation: fadeInUp 1s;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 210, 255, 0.3);
+            color: white;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 20px;
+            border-radius: 50%;
+        }
+
+        .slider-btn:hover {
+            background: var(--primary);
+        }
+
+        .next {
+            right: 20px;
+        }
+
+        .prev {
+            left: 20px;
+        }
+
+        /* --- Main Layout --- */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 40px 5%;
+            gap: 30px;
+        }
+
+        .main-content {
+            flex: 3;
+            min-width: 320px;
+        }
+
+        .sidebar {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        /* --- Sections Style --- */
+        .section-box {
+            background: var(--card-bg);
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            border-left: 6px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .section-box:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 210, 255, 0.2);
+        }
+
+        .news-item {
+            background: #334155;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border-right: 4px solid var(--accent);
+        }
+
+        /* --- Sidebar & Cards --- */
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+            transition: var(--transition);
+            border-top: 4px solid var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+        }
+
+        /* --- Scroll to Top --- */
+        #scrollTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+            z-index: 2000;
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        footer {
+            background: blue;
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid #334155;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .container {
+                flex-direction: column;
+            }
+
+            .slide-text h2 {
+                font-size: 2rem;
+            }
+        }
+
+        .reveal {
+            position: relative;
+            transform: translateY(80px);
+            opacity: 0;
+            transition: all 1s ease-out;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button id="scrollTop" onclick="goToTop()">↑</button>
+
+    <header>
+        <div class="logo-title">Nadia IT Center</div>
+    </header>
+
+    <nav>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="departments.html">Departments</a>
+            <div class="dropdown">
+                <button class="dropbtn">More ▾</button>
+                <div class="dropdown-content">
+                    <a href="our-goals.html">Our Goals</a>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="faq.html">FAQ</a>
+                </div>
+            </div>
+        </div>
+        <div class="search-container">
+            <input type="text" placeholder="Search...">
+        </div>
+    </nav>
+
+    <div class="slider-container">
+        <div class="slide active">
+            <img src="SLIDER1.jpeg" alt="Slider 1">
+            <div class="slide-text">
+                <h2>ভবিষ্যৎ গড়ি প্রযুক্তিতে</h2>
+                <p>সেরা আইটি কোর্সে আজই ভর্তি হোন</p>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="SLIDER2.jpeg" alt="Slider 2">
+            <div class="slide-text">
+                <h2>দক্ষ মেন্টর ও আধুনিক ল্যাব</h2>
+                <p>শিখুন হাতে কলমে</p>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="SLIDER3.jpeg" alt="Slider 3">
+            <div class="slide-text">
+                <h2>ক্যারিয়ার গড়ুন আইটি সেক্টরে</h2>
+                <p>আমরা আছি আপনার পাশে</p>
+            </div>
+        </div>
+       
+    </div>
+
+    <div class="container">
+        <main class="main-content">
+            <section class="section-box reveal">
+                <h2 style="color: var(--primary);">সর্বশেষ নিউজ (Latest Updates)</h2>
+                <div class="news-item">🔥 ২০২৬ সালের নতুন ব্যাচে ৩০% ছাড় চলছে!</div>
+                <div class="news-item">📢 আগামী ১০ই মার্চ ফ্রিল্যান্সিং সেমিনার অনুষ্ঠিত হবে।</div>
+            </section>
+
+            <section class="section-box reveal">
+            
+                <h2 style="color: var(--primary);">প্রতিষ্ঠাতার বাণী</h2>
+                <p>Nadia IT Center-এর লক্ষ্য হলো গ্রামীণ পর্যায়ে আইটি শিক্ষার বিপ্লব ঘটানো। আমরা চাই প্রতিটি তরুণ যেন
+                    ঘরে বসে প্রযুক্তি ব্যবহারের মাধ্যমে স্বাবলম্বী হতে পারে। দক্ষ জনশক্তিই আমাদের সম্পদ।</p>
+            </section>
+        </main>
+
+        <aside class="sidebar">
+            <div class="card reveal">
+                <img src="Nadia.jpeg" alt="Founder">
+                <h3>Nadia Akter</h3>
+                <p>Founder, Nadia IT Center</p>
+            </div>
+
+            <div class="card reveal">
+                <h3 style="color: #4ade80;">National Anthem</h3>
+                <audio controls style="width: 100%; margin-top: 10px;">
+                    <source src="national-anthem.m4a" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="card reveal">
+                <h3>আমাদের অবস্থান</h3>
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.9024424301385!2d90.3910835149813!3d23.750864284589255!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8b087034b23%3A0x7699ca0f90a90890!2sDhaka!5e0!3m2!1sen!2sbd!4v1625000000000!5m2!1sen!2sbd"
+                        allowfullscreen></iframe>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>© ২০২৬ Nadia IT Center | All Rights Reserved</p>
+        <p>Created with Love for Technology</p>
+    </footer>
+
+    <script>
+        /* --- Hero Slider Logic --- */
+        let slideIndex = 0;
+        const slides = document.querySelectorAll(".slide");
+
+        function showSlides() {
+            slides.forEach(s => s.classList.remove("active"));
+            slideIndex++;
+            if (slideIndex > slides.length) slideIndex = 1;
+            slides[slideIndex - 1].classList.add("active");
+            setTimeout(showSlides, 5000); // অটো স্লাইড ৫ সেকেন্ড পর পর
+        }
+        showSlides();
+
+        function changeSlide(n) {
+            slideIndex += n - 1;
+            if (slideIndex < 0) slideIndex = slides.length - 1;
+            if (slideIndex >= slides.length) slideIndex = 0;
+            slides.forEach(s => s.classList.remove("active"));
+            slides[slideIndex].classList.add("active");
+        }
+
+        /* --- Scroll Reveal Logic --- */
+        window.addEventListener('scroll', () => {
+            let reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(reveal => {
+                let windowHeight = window.innerHeight;
+                let revealTop = reveal.getBoundingClientRect().top;
+                if (revealTop < windowHeight - 100) {
+                    reveal.classList.add('active');
+                }
+            });
+
+            // Scroll Top Button Visibility
+            let btn = document.getElementById("scrollTop");
+            if (document.documentElement.scrollTop > 300) {
+                btn.style.display = "flex";
+            } else {
+                btn.style.display = "none";
+            }
+        });
+
+        function goToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>
